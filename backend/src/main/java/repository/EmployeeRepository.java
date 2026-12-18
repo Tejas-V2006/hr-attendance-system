@@ -11,4 +11,8 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
     boolean existsByDepartment_DepartmentId(Long departmentId);
     List<Employee> findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCaseOrEmployeeCodeContainingIgnoreCase(
             String firstName, String lastName, String employeeCode);
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> e6f114543c3ea715103b25c69f8f05f29c732595

@@ -1,0 +1,42 @@
+<section class="page-header">
+  <h2>Dashboard</h2>
+  <button type="button" class="btn-secondary" (click)="loadDashboard()" [disabled]="loading">
+    Refresh
+  </button>
+</section>
+
+<div class="alert alert-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+<div class="loading-text" *ngIf="loading">Loading summary...</div>
+
+<section class="stats-grid" *ngIf="!loading">
+  <div class="stat-card">
+    <span class="stat-label">Departments</span>
+    <span class="stat-value">{{ departmentCount }}</span>
+    <a routerLink="/departments" class="stat-link">Manage Departments</a>
+  </div>
+
+  <div class="stat-card">
+    <span class="stat-label">Employees</span>
+    <span class="stat-value">{{ employeeCount }}</span>
+    <a routerLink="/employees" class="stat-link">Manage Employees</a>
+  </div>
+
+  <div class="stat-card">
+    <span class="stat-label">Leave Types</span>
+    <span class="stat-value">{{ leaveTypeCount }}</span>
+    <a routerLink="/leave-types" class="stat-link">Configure Leave Types</a>
+  </div>
+
+  <div class="stat-card">
+    <span class="stat-label">Leave Requests</span>
+    <span class="stat-value">{{ totalLeaveRequests }}</span>
+    <span class="stat-sub">Pending review: {{ pendingLeaveRequests }}</span>
+    <a routerLink="/leave-requests" class="stat-link">Review Requests</a>
+  </div>
+
+  <div class="stat-card">
+    <span class="stat-label">Today's Attendance</span>
+    <span class="stat-value">{{ todayAttendanceCount }}</span>
+    <a routerLink="/attendance" class="stat-link">View Attendance</a>
+  </div>
+</section>
