@@ -1,0 +1,76 @@
+<section class="page-header">
+  <h2>Employee Details</h2>
+  <div class="form-actions">
+    <a routerLink="/employees" class="btn-secondary">Back to Employees</a>
+    <a *ngIf="employee?.employeeId" [routerLink]="['/employees', employee?.employeeId, 'edit']" class="btn-primary">
+      Edit Employee
+    </a>
+  </div>
+</section>
+
+<div class="alert alert-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+<div class="loading-text" *ngIf="loading">Loading employee profile...</div>
+
+<ng-container *ngIf="!loading && employee as emp">
+  <section class="card">
+    <h3>{{ emp.firstName }} {{ emp.lastName }} ({{ emp.employeeCode }})</h3>
+    <p><strong>Designation:</strong> {{ emp.designation || '-' }}</p>
+    <p><strong>Email:</strong> {{ emp.email }} | <strong>Phone:</strong> {{ emp.phone || '-' }}</p>
+    <p><strong>Joining Date:</strong> {{ emp.joiningDate }}</p>
+    <p><strong>Status:</strong> <app-status-badge [status]="emp.status"></app-status-badge></p>
+  </section>
+
+  <section class="card">
+    <h3>Leave Requests</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>From</th>
+          <th>To</th>
+          <th>Status</th>
+          <th>Reason</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let lr of leaveRequests">
+          <td>{{ lr.leaveRequestId }}</td>
+          <td>{{ lr.fromDate }}</td>
+          <td>{{ lr.toDate }}</td>
+          <td><app-status-badge [status]="lr.status"></app-status-badge></td>
+          <td>{{ lr.reason || '-' }}</td>
+        </tr>
+        <tr *ngIf="leaveRequests.length === 0">
+          <td colspan="5" class="empty-cell">No leave requests for this employee.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h3>Attendance Records</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Check In</th>
+          <th>Check Out</th>
+          <th>Remarks</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let att of attendanceRecords">
+          <td>{{ att.attendanceDate }}</td>
+          <td><app-status-badge [status]="att.attendanceStatus"></app-status-badge></td>
+          <td>{{ att.checkIn || '-' }}</td>
+          <td>{{ att.checkOut || '-' }}</td>
+          <td>{{ att.remarks || '-' }}</td>
+        </tr>
+        <tr *ngIf="attendanceRecords.length === 0">
+          <td colspan="5" class="empty-cell">No attendance records for this employee.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</ng-container>

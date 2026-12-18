@@ -1,0 +1,91 @@
+<section class="page-header">
+  <h2>Leave Requests</h2>
+  <a routerLink="/leave-requests/new" class="btn-primary">+ New Leave Request</a>
+</section>
+
+<div class="alert alert-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+<div class="alert alert-success" *ngIf="successMessage">{{ successMessage }}</div>
+
+<section class="card" *ngIf="reviewingRequest as rev">
+  <h3>Review Leave Request #{{ rev.leaveRequestId }} — {{ getEmployeeName(rev) }}</h3>
+  <p><strong>Leave Type:</strong> {{ getLeaveTypeName(rev) }}</p>
+  <p><strong>Period:</strong> {{ rev.fromDate }} to {{ rev.toDate }}</p>
+  <p *ngIf="rev.reason"><strong>Reason:</strong> {{ rev.reason }}</p>
+
+  <div class="form-grid">
+    <div class="form-group">
+      <label for="reviewStatus">Decision</label>
+      <select id="reviewStatus" [(ngModel)]="reviewStatus">
+        <option value="APPROVED">APPROVED</option>
+        <option value="REJECTED">REJECTED</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="reviewRemarks">Remarks</label>
+      <input id="reviewRemarks" type="text" [(ngModel)]="reviewRemarks" />
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button type="button" class="btn-primary" [disabled]="reviewing" (click)="submitReview()">
+      {{ reviewing ? 'Saving...' : 'Submit Decision' }}
+    </button>
+    <button type="button" class="btn-secondary" (click)="cancelReview()">Cancel</button>
+  </div>
+</section>
+
+<div class="loading-text" *ngIf="loading">Loading leave requests...</div>
+
+<section class="card" *ngIf="!loading">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Employee</th>
+        <th>Leave Type</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Remarks</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let req of requests">
+        <td>{{ req.leaveRequestId }}</td>
+        <td>{{ getEmployeeName(req) }}</td>
+        <td>{{ getLeaveTypeName(req) }}</td>
+        <td>{{ req.fromDate }}</td>
+        <td>{{ req.toDate }}</td>
+        <td>{{ req.reason || '-' }}</td>
+        <td><app-status-badge [status]="req.status"></app-status-badge></td>
+        <td>{{ req.remarks || '-' }}</td>
+        <td class="form-actions">
+          <button
+            type="button"
+            class="btn-secondary"
+            *ngIf="(req.status || '').toUpperCase() === 'PENDING'"
+            (click)="startReview(req)"
+          >
+            Review
+          </button>
+          <button type="button" class="btn-link-danger" (click)="promptDelete(req)">Delete</button>
+        </td>
+      </tr>
+      <tr *ngIf="requests.length === 0">
+        <td colspan="9" class="empty-cell">No leave requests found.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<app-confirm-dialog
+  [open]="confirmOpen"
+  title="Delete Leave Request"
+  [message]="confirmMessage"
+  confirmText="Delete"
+  (confirm)="confirmDelete()"
+  (cancel)="cancelDelete()"
+></app-confirm-dialog>

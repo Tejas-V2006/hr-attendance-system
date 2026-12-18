@@ -1,0 +1,40 @@
+<section class="page-header">
+  <h2>{{ isEdit ? 'Edit Leave Type' : 'New Leave Type' }}</h2>
+  <a routerLink="/leave-types" class="btn-secondary">Back to Leave Types</a>
+</section>
+
+<div class="alert alert-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="card">
+  <div class="form-grid">
+    <div class="form-group">
+      <label for="leaveName">Leave Name *</label>
+      <input id="leaveName" type="text" formControlName="leaveName" placeholder="e.g. Annual Leave" />
+    </div>
+
+    <div class="form-group">
+      <label for="maxDaysPerYear">Max Days / Year *</label>
+      <input id="maxDaysPerYear" type="number" min="0" formControlName="maxDaysPerYear" />
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <input id="description" type="text" formControlName="description" />
+    </div>
+
+    <div class="form-group">
+      <label for="active">Status</label>
+      <select id="active" formControlName="active">
+        <option [ngValue]="true">ACTIVE</option>
+        <option [ngValue]="false">INACTIVE</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn-primary" [disabled]="submitting">
+      {{ submitting ? 'Saving...' : 'Save Leave Type' }}
+    </button>
+    <a routerLink="/leave-types" class="btn-secondary">Cancel</a>
+  </div>
+</form>
