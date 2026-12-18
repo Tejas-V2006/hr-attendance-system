@@ -1,0 +1,56 @@
+<section class="page-header">
+  <h2>Record Attendance</h2>
+</section>
+
+<div class="alert alert-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+<div class="alert alert-success" *ngIf="successMessage">{{ successMessage }}</div>
+
+<form (ngSubmit)="onSubmit()" class="card">
+  <div class="form-grid">
+    <div class="form-group">
+      <label for="attEmp">Employee *</label>
+      <select id="attEmp" name="employeeId" [(ngModel)]="employeeId" [disabled]="loadingEmployees">
+        <option [ngValue]="null">Select employee</option>
+        <option *ngFor="let emp of employees" [ngValue]="emp.employeeId">
+          {{ emp.employeeCode }} — {{ emp.firstName }} {{ emp.lastName }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="attDate">Date *</label>
+      <input id="attDate" name="attendanceDate" type="date" [(ngModel)]="attendanceDate" />
+    </div>
+
+    <div class="form-group">
+      <label for="attStatus">Status *</label>
+      <select id="attStatus" name="attendanceStatus" [(ngModel)]="attendanceStatus">
+        <option value="PRESENT">PRESENT</option>
+        <option value="ABSENT">ABSENT</option>
+        <option value="HALF_DAY">HALF_DAY</option>
+        <option value="ON_LEAVE">ON_LEAVE</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="checkIn">Check In</label>
+      <input id="checkIn" name="checkIn" type="time" [(ngModel)]="checkIn" />
+    </div>
+
+    <div class="form-group">
+      <label for="checkOut">Check Out</label>
+      <input id="checkOut" name="checkOut" type="time" [(ngModel)]="checkOut" />
+    </div>
+
+    <div class="form-group">
+      <label for="remarks">Remarks</label>
+      <input id="remarks" name="remarks" type="text" [(ngModel)]="remarks" placeholder="Optional notes" />
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn-primary" [disabled]="submitting">
+      {{ submitting ? 'Saving...' : 'Save Attendance' }}
+    </button>
+  </div>
+</form>
