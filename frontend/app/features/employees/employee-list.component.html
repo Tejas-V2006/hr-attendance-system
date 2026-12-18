@@ -1,0 +1,106 @@
+<section class="page-header">
+  <h2>Employees</h2>
+  <a routerLink="/employees/new" class="btn-primary">+ New Employee</a>
+</section>
+
+<div class="alert alert-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+<div class="alert alert-success" *ngIf="successMessage">{{ successMessage }}</div>
+
+<section class="card">
+  <div class="form-grid">
+    <div class="form-group">
+      <label for="empSearch">Search</label>
+      <input
+        id="empSearch"
+        type="text"
+        placeholder="Name, code, or email"
+        [(ngModel)]="searchQuery"
+        (ngModelChange)="applyFilters()"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="deptFilter">Department</label>
+      <select
+        id="deptFilter"
+        [(ngModel)]="selectedDepartmentId"
+        (ngModelChange)="applyFilters()"
+      >
+        <option [ngValue]="null">All Departments</option>
+        <option *ngFor="let dept of departments" [ngValue]="dept.departmentId">
+          {{ dept.departmentName }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="statusFilter">Status</label>
+      <select id="statusFilter" [(ngModel)]="selectedStatus" (ngModelChange)="applyFilters()">
+        <option value="">All Statuses</option>
+        <option value="ACTIVE">ACTIVE</option>
+        <option value="INACTIVE">INACTIVE</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button type="button" class="btn-secondary" (click)="clearFilters()">Reset Filters</button>
+  </div>
+</section>
+
+<div class="loading-text" *ngIf="loading">Loading employees...</div>
+
+<section class="card" *ngIf="!loading">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Department</th>
+        <th>Designation</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let emp of filteredEmployees">
+        <td>{{ emp.employeeCode }}</td>
+        <td>
+          <a [routerLink]="['/employees', emp.employeeId]">
+            {{ emp.firstName }} {{ emp.lastName }}
+          </a>
+        </td>
+        <td>{{ emp.email }}</td>
+        <td>{{ getDepartmentName(emp) }}</td>
+        <td>{{ emp.designation || '-' }}</td>
+        <td><app-status-badge [status]="emp.status"></app-status-badge></td>
+        <td class="form-actions">
+          <a [routerLink]="['/employees', emp.employeeId]" class="btn-secondary">View</a>
+          <a [routerLink]="['/employees', emp.employeeId, 'edit']" class="btn-secondary">Edit</a>
+          <button
+            type="button"
+            class="btn-secondary"
+            *ngIf="(emp.status || '').toUpperCase() !== 'INACTIVE'"
+            (click)="promptDeactivate(emp)"
+          >
+            Deactivate
+          </button>
+          <button type="button" class="btn-link-danger" (click)="promptDelete(emp)">Delete</button>
+        </td>
+      </tr>
+      <tr *ngIf="filteredEmployees.length === 0">
+        <td colspan="7" class="empty-cell">No employees found.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<app-confirm-dialog
+  [open]="confirmOpen"
+  [title]="pendingActionType === 'deactivate' ? 'Deactivate Employee' : 'Delete Employee'"
+  [message]="confirmMessage"
+  [confirmText]="pendingActionType === 'deactivate' ? 'Deactivate' : 'Delete'"
+  (confirm)="confirmAction()"
+  (cancel)="cancelConfirm()"
+></app-confirm-dialog>

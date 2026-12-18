@@ -1,0 +1,70 @@
+<section class="page-header">
+  <h2>{{ isEdit ? 'Edit Employee' : 'New Employee' }}</h2>
+  <a routerLink="/employees" class="btn-secondary">Back to Employees</a>
+</section>
+
+<div class="alert alert-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="card">
+  <div class="form-grid">
+    <div class="form-group">
+      <label for="employeeCode">Employee Code *</label>
+      <input id="employeeCode" type="text" formControlName="employeeCode" placeholder="e.g. EMP001" />
+    </div>
+
+    <div class="form-group">
+      <label for="firstName">First Name *</label>
+      <input id="firstName" type="text" formControlName="firstName" />
+    </div>
+
+    <div class="form-group">
+      <label for="lastName">Last Name *</label>
+      <input id="lastName" type="text" formControlName="lastName" />
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email *</label>
+      <input id="email" type="email" formControlName="email" />
+    </div>
+
+    <div class="form-group">
+      <label for="phone">Phone</label>
+      <input id="phone" type="text" formControlName="phone" />
+    </div>
+
+    <div class="form-group">
+      <label for="designation">Designation</label>
+      <input id="designation" type="text" formControlName="designation" />
+    </div>
+
+    <div class="form-group">
+      <label for="joiningDate">Joining Date *</label>
+      <input id="joiningDate" type="date" formControlName="joiningDate" />
+    </div>
+
+    <div class="form-group">
+      <label for="departmentId">Department *</label>
+      <select id="departmentId" formControlName="departmentId">
+        <option [ngValue]="null">Select department</option>
+        <option *ngFor="let dept of departments" [ngValue]="dept.departmentId">
+          {{ dept.departmentName }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="status">Status *</label>
+      <select id="status" formControlName="status">
+        <option value="ACTIVE">ACTIVE</option>
+        <option value="INACTIVE">INACTIVE</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn-primary" [disabled]="submitting">
+      {{ submitting ? 'Saving...' : 'Save Employee' }}
+    </button>
+    <a routerLink="/employees" class="btn-secondary">Cancel</a>
+  </div>
+</form>
