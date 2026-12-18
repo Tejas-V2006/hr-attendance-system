@@ -1,0 +1,56 @@
+<section class="page-header">
+  <h2>Departments</h2>
+  <a routerLink="/departments/new" class="btn-primary">New Department</a>
+</section>
+
+<div class="alert alert-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+<div class="alert alert-success" *ngIf="successMessage">{{ successMessage }}</div>
+
+<div class="card">
+  <div class="toolbar">
+    <input
+      type="text"
+      [(ngModel)]="searchQuery"
+      (ngModelChange)="applyFilter()"
+      placeholder="Search by code, name, or description..."
+    />
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading departments...</div>
+
+  <table class="table" *ngIf="!loading">
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let dept of filteredDepartments">
+        <td>{{ dept.departmentCode }}</td>
+        <td>{{ dept.departmentName }}</td>
+        <td>{{ dept.description || '-' }}</td>
+        <td>
+          <app-status-badge [status]="dept.active !== false ? 'ACTIVE' : 'INACTIVE'"></app-status-badge>
+        </td>
+        <td class="actions">
+          <a [routerLink]="['/departments', dept.departmentId, 'edit']" class="btn-secondary">Edit</a>
+          <button type="button" class="btn-danger" (click)="promptDelete(dept)">Delete</button>
+        </td>
+      </tr>
+      <tr *ngIf="filteredDepartments.length === 0">
+        <td colspan="5" class="empty">No departments found.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<app-confirm-dialog
+  [open]="confirmOpen"
+  [message]="confirmMessage"
+  (confirm)="confirmDelete()"
+  (cancel)="cancelDelete()"
+></app-confirm-dialog>
