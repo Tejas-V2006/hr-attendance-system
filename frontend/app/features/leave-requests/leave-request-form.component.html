@@ -1,0 +1,52 @@
+<section class="page-header">
+  <h2>New Leave Request</h2>
+  <a routerLink="/leave-requests" class="btn-secondary">Back to Leave Requests</a>
+</section>
+
+<div class="alert alert-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="card">
+  <div class="form-grid">
+    <div class="form-group">
+      <label for="employeeId">Employee *</label>
+      <select id="employeeId" formControlName="employeeId">
+        <option [ngValue]="null">Select employee</option>
+        <option *ngFor="let emp of employees" [ngValue]="emp.employeeId">
+          {{ emp.employeeCode }} — {{ emp.firstName }} {{ emp.lastName }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="leaveTypeId">Leave Type *</label>
+      <select id="leaveTypeId" formControlName="leaveTypeId">
+        <option [ngValue]="null">Select leave type</option>
+        <option *ngFor="let lt of leaveTypes" [ngValue]="lt.leaveTypeId">
+          {{ lt.leaveName }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="fromDate">From Date *</label>
+      <input id="fromDate" type="date" formControlName="fromDate" />
+    </div>
+
+    <div class="form-group">
+      <label for="toDate">To Date *</label>
+      <input id="toDate" type="date" formControlName="toDate" />
+    </div>
+
+    <div class="form-group">
+      <label for="reason">Reason</label>
+      <input type="text" formControlName="reason" placeholder="Optional reason"/>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn-primary" [disabled]="submitting">
+      {{ submitting ? 'Submitting...' : 'Submit Request' }}
+    </button>
+    <a routerLink="/leave-requests" class="btn-secondary">Cancel</a>
+  </div>
+</form>
