@@ -33,7 +33,7 @@ hr-attendance-system/
 │   |---index.html
 │.  ├── main.ts
 │   ├── styles.css           # Global theme (warm beige, charcoal, terracotta)
-│       └── app/
+│   └── app/
 │           ├── app.component.*
 │           ├── app.routes.ts
 │           ├── services/        # HTTP API services
