@@ -24,7 +24,7 @@ hr-attendance-system/
 ├── backend/                     # Spring Boot REST API & JPA layer
 │   └── src/
 │       └── main/
-│           ├── java/            # Controllers, services, repositories, entities, DTOs
+│           ├── java/            # Controllers, services, repositories, entities, exception
 │           └── resources/
 │               └── application.properties
 ├── frontend/                    # Angular web application
